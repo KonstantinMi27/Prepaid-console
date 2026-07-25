@@ -1,0 +1,1165 @@
+<title>Prepaidy · Reseller Console</title>
+<style>
+  @charset "utf-8";
+
+  :root{
+    --bg: #F6F4EE;
+    --surface: #FFFFFF;
+    --surface-2: #EFEBE0;
+    --surface-hover: #F1EEE5;
+    --ink: #1C1B17;
+    --ink-mut: #6E6A5E;
+    --ink-faint: #9A9686;
+    --line: rgba(28,27,23,0.12);
+    --line-strong: rgba(28,27,23,0.22);
+
+    --accent: #0E6E6B;
+    --accent-ink: #FFFFFF;
+    --accent-soft: #E1EFEC;
+    --accent-line: rgba(14,110,107,0.35);
+
+    --success: #2F7D4A;
+    --success-soft: #E4F1E7;
+    --warning: #B8791E;
+    --warning-soft: #F6E9D3;
+    --critical: #B33F3A;
+    --critical-soft: #F5E1DF;
+    --neutral-term: #8A8579;
+    --neutral-term-soft: #ECE8DE;
+
+    --brand-visa: #1B3E9C;
+    --brand-visa-soft: #E4E9F7;
+    --brand-mc: #C1502E;
+    --brand-mc-soft: #F5E4DC;
+    --brand-sb: #0E6E6B;
+    --brand-sb-soft: #E1EFEC;
+
+    --font-display: Georgia, "Iowan Old Style", "Times New Roman", serif;
+    --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    --font-mono: ui-monospace, "SF Mono", "Cascadia Code", "Roboto Mono", Consolas, monospace;
+
+    --shadow-sm: 0 1px 2px rgba(28,27,23,0.06);
+    --shadow-md: 0 8px 24px rgba(28,27,23,0.10);
+    --shadow-lg: 0 24px 64px rgba(28,27,23,0.22);
+    --radius: 10px;
+  }
+
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg: #14181A;
+      --surface: #1B2023;
+      --surface-2: #212729;
+      --surface-hover: #252C2E;
+      --ink: #EDEBE3;
+      --ink-mut: #9B968A;
+      --ink-faint: #6E6A5E;
+      --line: rgba(237,235,227,0.12);
+      --line-strong: rgba(237,235,227,0.22);
+
+      --accent: #3FB0A2;
+      --accent-ink: #06201C;
+      --accent-soft: rgba(63,176,162,0.16);
+      --accent-line: rgba(63,176,162,0.4);
+
+      --success: #4CAE72;
+      --success-soft: rgba(76,174,114,0.16);
+      --warning: #D99A3D;
+      --warning-soft: rgba(217,154,61,0.16);
+      --critical: #E0736D;
+      --critical-soft: rgba(224,115,109,0.16);
+      --neutral-term: #A39D8E;
+      --neutral-term-soft: rgba(163,157,142,0.16);
+
+      --brand-visa: #7C93E0;
+      --brand-visa-soft: rgba(124,147,224,0.16);
+      --brand-mc: #E08A65;
+      --brand-mc-soft: rgba(224,138,101,0.16);
+      --brand-sb: #3FB0A2;
+      --brand-sb-soft: rgba(63,176,162,0.16);
+
+      --shadow-sm: 0 1px 2px rgba(0,0,0,0.3);
+      --shadow-md: 0 8px 24px rgba(0,0,0,0.35);
+      --shadow-lg: 0 24px 64px rgba(0,0,0,0.5);
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg: #14181A; --surface: #1B2023; --surface-2: #212729; --surface-hover: #252C2E;
+    --ink: #EDEBE3; --ink-mut: #9B968A; --ink-faint: #6E6A5E;
+    --line: rgba(237,235,227,0.12); --line-strong: rgba(237,235,227,0.22);
+    --accent: #3FB0A2; --accent-ink: #06201C; --accent-soft: rgba(63,176,162,0.16); --accent-line: rgba(63,176,162,0.4);
+    --success: #4CAE72; --success-soft: rgba(76,174,114,0.16);
+    --warning: #D99A3D; --warning-soft: rgba(217,154,61,0.16);
+    --critical: #E0736D; --critical-soft: rgba(224,115,109,0.16);
+    --neutral-term: #A39D8E; --neutral-term-soft: rgba(163,157,142,0.16);
+    --brand-visa: #7C93E0; --brand-visa-soft: rgba(124,147,224,0.16);
+    --brand-mc: #E08A65; --brand-mc-soft: rgba(224,138,101,0.16);
+    --brand-sb: #3FB0A2; --brand-sb-soft: rgba(63,176,162,0.16);
+    --shadow-sm: 0 1px 2px rgba(0,0,0,0.3); --shadow-md: 0 8px 24px rgba(0,0,0,0.35); --shadow-lg: 0 24px 64px rgba(0,0,0,0.5);
+  }
+  :root[data-theme="light"]{
+    --bg: #F6F4EE; --surface: #FFFFFF; --surface-2: #EFEBE0; --surface-hover: #F1EEE5;
+    --ink: #1C1B17; --ink-mut: #6E6A5E; --ink-faint: #9A9686;
+    --line: rgba(28,27,23,0.12); --line-strong: rgba(28,27,23,0.22);
+    --accent: #0E6E6B; --accent-ink: #FFFFFF; --accent-soft: #E1EFEC; --accent-line: rgba(14,110,107,0.35);
+    --success: #2F7D4A; --success-soft: #E4F1E7;
+    --warning: #B8791E; --warning-soft: #F6E9D3;
+    --critical: #B33F3A; --critical-soft: #F5E1DF;
+    --neutral-term: #8A8579; --neutral-term-soft: #ECE8DE;
+    --brand-visa: #1B3E9C; --brand-visa-soft: #E4E9F7;
+    --brand-mc: #C1502E; --brand-mc-soft: #F5E4DC;
+    --brand-sb: #0E6E6B; --brand-sb-soft: #E1EFEC;
+    --shadow-sm: 0 1px 2px rgba(28,27,23,0.06); --shadow-md: 0 8px 24px rgba(28,27,23,0.10); --shadow-lg: 0 24px 64px rgba(28,27,23,0.22);
+  }
+
+  *{ box-sizing: border-box; }
+  body{ margin:0; background:var(--bg); color:var(--ink); font-family:var(--font-body); font-size:14px; line-height:1.5; -webkit-font-smoothing:antialiased; }
+  h1,h2,h3{ font-family:var(--font-display); font-weight:700; letter-spacing:-0.01em; text-wrap:balance; margin:0; }
+  a{ color:inherit; }
+  button{ font-family:inherit; }
+  ::selection{ background:var(--accent-soft); }
+  .mono{ font-family:var(--font-mono); font-variant-numeric:tabular-nums; }
+  .num{ font-variant-numeric:tabular-nums; }
+
+  .app{ display:flex; min-height:100vh; }
+
+  /* ---------- sidebar ---------- */
+  .sidebar{ width:236px; flex:0 0 236px; background:var(--surface); border-right:1px solid var(--line); display:flex; flex-direction:column; padding:20px 14px; gap:22px; position:sticky; top:0; height:100vh; }
+  .brand{ display:flex; align-items:center; gap:10px; padding:4px 8px 8px; }
+  .brand-mark{ width:30px; height:30px; border-radius:8px; background:var(--accent); color:var(--accent-ink); display:flex; align-items:center; justify-content:center; font-family:var(--font-display); font-weight:700; font-size:16px; flex:none; }
+  .brand-text{ display:flex; flex-direction:column; gap:1px; }
+  .brand-text b{ font-size:14.5px; letter-spacing:-0.01em; }
+  .brand-text span{ font-size:11px; color:var(--ink-mut); }
+
+  nav.navlist{ display:flex; flex-direction:column; gap:2px; }
+  .navlink{ display:flex; align-items:center; gap:10px; padding:9px 10px; border-radius:8px; color:var(--ink-mut); font-size:13.5px; cursor:pointer; border:1px solid transparent; user-select:none; }
+  .navlink svg{ width:17px; height:17px; flex:none; opacity:0.85; }
+  .navlink:hover{ background:var(--surface-hover); color:var(--ink); }
+  .navlink.active{ background:var(--accent-soft); color:var(--accent); font-weight:600; border-color:var(--accent-line); }
+  .navlink.active svg{ opacity:1; }
+
+  .sidebar-foot{ margin-top:auto; padding:10px 8px; border-top:1px solid var(--line); font-size:11.5px; color:var(--ink-faint); display:flex; flex-direction:column; gap:4px; }
+  .env-pill{ display:inline-flex; align-items:center; gap:5px; font-size:11px; color:var(--ink-mut); }
+  .env-dot{ width:6px; height:6px; border-radius:50%; background:var(--warning); }
+
+  /* ---------- main / topbar ---------- */
+  .main{ flex:1; min-width:0; display:flex; flex-direction:column; }
+  .topbar{ display:flex; align-items:center; justify-content:space-between; padding:20px 32px; border-bottom:1px solid var(--line); gap:16px; flex-wrap:wrap; }
+  .topbar h1{ font-size:22px; }
+  .topbar-sub{ color:var(--ink-mut); font-size:12.5px; margin-top:3px; }
+  .topbar-right{ display:flex; align-items:center; gap:10px; }
+  .wallet-pill{ display:flex; align-items:center; gap:9px; background:var(--surface-2); border:1px solid var(--line); border-radius:999px; padding:7px 14px 7px 8px; }
+  .wallet-pill .dot{ width:22px; height:22px; border-radius:50%; background:var(--accent-soft); color:var(--accent); display:flex; align-items:center; justify-content:center; }
+  .wallet-pill .dot svg{ width:12px; height:12px; }
+  .wallet-pill b{ font-size:14.5px; }
+  .wallet-pill span{ font-size:10.5px; color:var(--ink-mut); display:block; margin-top:-2px; }
+
+  .content{ padding:28px 32px 60px; max-width:1180px; width:100%; margin:0 auto; }
+  .view[hidden]{ display:none; }
+
+  .section-head{ display:flex; align-items:baseline; justify-content:space-between; gap:12px; margin-bottom:16px; flex-wrap:wrap; }
+  .section-head h2{ font-size:17px; }
+  .section-head .hint{ color:var(--ink-mut); font-size:12.5px; }
+
+  /* ---------- buttons ---------- */
+  .btn{ display:inline-flex; align-items:center; gap:7px; border-radius:7px; border:1px solid var(--line-strong); background:var(--surface); color:var(--ink); font-size:13px; font-weight:600; padding:8px 13px; cursor:pointer; transition:background .12s,border-color .12s; white-space:nowrap; }
+  .btn svg{ width:14px; height:14px; }
+  .btn:hover{ background:var(--surface-hover); }
+  .btn:disabled{ opacity:.55; cursor:default; }
+  .btn-primary{ background:var(--accent); border-color:var(--accent); color:var(--accent-ink); }
+  .btn-primary:hover{ filter:brightness(1.06); }
+  .btn-ghost{ border-color:transparent; background:transparent; }
+  .btn-ghost:hover{ background:var(--surface-hover); }
+  .btn-danger{ border-color:var(--critical); color:var(--critical); background:transparent; }
+  .btn-danger:hover{ background:var(--critical-soft); }
+  .btn-sm{ padding:5px 10px; font-size:12px; border-radius:6px; }
+  .btn-icon{ padding:7px; }
+  .btn-block{ width:100%; justify-content:center; }
+
+  /* ---------- cards / panels ---------- */
+  .panel{ background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); }
+  .pad-lg{ padding:22px; }
+  .pad-md{ padding:16px; }
+  .grid{ display:grid; gap:16px; }
+  .grid-cols-3{ grid-template-columns:repeat(3,1fr); }
+  .grid-cols-2{ grid-template-columns:repeat(2,1fr); }
+  @media (max-width: 880px){ .grid-cols-3{ grid-template-columns:1fr 1fr; } }
+
+  .kpi{ display:flex; flex-direction:column; gap:6px; }
+  .kpi .label{ font-size:11.5px; color:var(--ink-mut); text-transform:uppercase; letter-spacing:.06em; }
+  .kpi .value{ font-family:var(--font-display); font-size:26px; font-variant-numeric:tabular-nums; }
+  .kpi .delta{ font-size:12px; color:var(--ink-mut); }
+
+  .pool-card{ display:flex; align-items:center; justify-content:space-between; gap:12px; }
+  .pool-card .name{ font-weight:600; font-size:13.5px; }
+  .pool-card .code{ font-size:11.5px; color:var(--ink-mut); font-family:var(--font-mono); }
+  .pool-card .bal{ font-family:var(--font-display); font-size:20px; text-align:right; }
+
+  /* ---------- pills / badges ---------- */
+  .pill{ display:inline-flex; align-items:center; gap:5px; font-size:11.5px; font-weight:700; letter-spacing:.02em; padding:3px 9px; border-radius:999px; text-transform:uppercase; }
+  .pill-success{ background:var(--success-soft); color:var(--success); }
+  .pill-warning{ background:var(--warning-soft); color:var(--warning); }
+  .pill-critical{ background:var(--critical-soft); color:var(--critical); }
+  .pill-neutral{ background:var(--neutral-term-soft); color:var(--neutral-term); }
+  .brand-chip{ display:inline-flex; align-items:center; gap:6px; font-size:11.5px; font-weight:700; padding:3px 8px; border-radius:6px; }
+  .brand-chip.visa{ background:var(--brand-visa-soft); color:var(--brand-visa); }
+  .brand-chip.mc{ background:var(--brand-mc-soft); color:var(--brand-mc); }
+  .brand-chip.sb{ background:var(--brand-sb-soft); color:var(--brand-sb); }
+
+  /* ---------- table ---------- */
+  .table-wrap{ overflow-x:auto; border:1px solid var(--line); border-radius:var(--radius); background:var(--surface); }
+  table{ width:100%; border-collapse:collapse; font-size:13px; min-width:720px; }
+  thead th{ text-align:left; font-size:11px; text-transform:uppercase; letter-spacing:.06em; color:var(--ink-mut); font-weight:600; padding:10px 14px; border-bottom:1px solid var(--line); white-space:nowrap; position:sticky; top:0; background:var(--surface); }
+  tbody td{ padding:11px 14px; border-bottom:1px solid var(--line); vertical-align:middle; }
+  tbody tr:last-child td{ border-bottom:none; }
+  tbody tr.clickable{ cursor:pointer; }
+  tbody tr.clickable:hover{ background:var(--surface-hover); }
+  td.num, th.num{ text-align:right; font-variant-numeric:tabular-nums; }
+  .ref{ font-family:var(--font-mono); font-size:12px; color:var(--ink-mut); }
+
+  /* ---------- filters ---------- */
+  .filters{ display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px; align-items:center; }
+  .field{ display:flex; flex-direction:column; gap:4px; }
+  .field label{ font-size:11px; color:var(--ink-mut); text-transform:uppercase; letter-spacing:.05em; }
+  input, select{ font-family:inherit; font-size:13px; padding:8px 10px; border-radius:7px; border:1px solid var(--line-strong); background:var(--surface); color:var(--ink); outline:none; }
+  input:focus, select:focus, button:focus-visible, .navlink:focus-visible, .prodcard:focus-visible{ border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-soft); }
+  .search-input{ position:relative; }
+  .search-input svg{ position:absolute; left:9px; top:50%; transform:translateY(-50%); width:14px; height:14px; color:var(--ink-faint); }
+  .search-input input{ padding-left:29px; min-width:200px; }
+
+  /* ---------- new order form ---------- */
+  .prodcard{ display:flex; flex-direction:column; gap:8px; padding:14px; border:1.5px solid var(--line-strong); border-radius:9px; cursor:pointer; background:var(--surface); }
+  .prodcard:hover{ border-color:var(--accent-line); }
+  .prodcard.selected{ border-color:var(--accent); background:var(--accent-soft); }
+  .prodcard .top{ display:flex; align-items:center; justify-content:space-between; }
+  .prodcard .range{ font-size:12px; color:var(--ink-mut); font-family:var(--font-mono); }
+  .prodcard .delivery{ font-size:11.5px; color:var(--ink-mut); }
+
+  .form-row{ display:flex; flex-direction:column; gap:6px; margin-bottom:16px; }
+  .form-row label{ font-size:12.5px; font-weight:600; }
+  .form-row .helper{ font-size:11.5px; color:var(--ink-mut); }
+  .form-row .helper.error{ color:var(--critical); font-weight:600; }
+  .form-row input{ padding:9px 11px; font-size:14px; }
+  .amount-wrap{ position:relative; }
+  .amount-wrap span{ position:absolute; left:11px; top:50%; transform:translateY(-50%); color:var(--ink-mut); font-weight:600; }
+  .amount-wrap input{ padding-left:24px; }
+  .req-star{ color:var(--critical); }
+
+  .result-panel{ border:1px dashed var(--line-strong); border-radius:var(--radius); padding:18px; margin-top:18px; background:var(--surface-2); }
+  .result-row{ display:flex; justify-content:space-between; gap:10px; padding:6px 0; border-bottom:1px solid var(--line); font-size:13px; }
+  .result-row:last-child{ border-bottom:none; }
+  .result-row .k{ color:var(--ink-mut); }
+  .result-row .v{ font-family:var(--font-mono); text-align:right; }
+
+  /* ---------- drawer ---------- */
+  #drawer-backdrop{ position:fixed; inset:0; background:rgba(10,10,8,0.35); opacity:0; pointer-events:none; transition:opacity .18s; z-index:40; }
+  #drawer-backdrop.open{ opacity:1; pointer-events:auto; }
+  #order-drawer{ position:fixed; top:0; right:0; height:100vh; width:460px; max-width:92vw; background:var(--surface); border-left:1px solid var(--line); box-shadow:var(--shadow-lg); transform:translateX(100%); transition:transform .2s ease; z-index:41; display:flex; flex-direction:column; }
+  #order-drawer.open{ transform:translateX(0); }
+  .drawer-head{ display:flex; align-items:flex-start; justify-content:space-between; padding:18px 20px; border-bottom:1px solid var(--line); gap:10px; }
+  .drawer-body{ padding:18px 20px 40px; overflow-y:auto; flex:1; }
+  .drawer-tabs{ display:flex; gap:4px; padding:0 20px; border-bottom:1px solid var(--line); }
+  .drawer-tab{ padding:10px 4px; margin-right:16px; font-size:12.5px; font-weight:600; color:var(--ink-mut); cursor:pointer; border-bottom:2px solid transparent; }
+  .drawer-tab.active{ color:var(--accent); border-color:var(--accent); }
+
+  .kv{ display:flex; justify-content:space-between; gap:10px; padding:8px 0; border-bottom:1px solid var(--line); font-size:13px; }
+  .kv:last-child{ border-bottom:none; }
+  .kv .k{ color:var(--ink-mut); flex:none; }
+  .kv .v{ text-align:right; font-family:var(--font-mono); word-break:break-all; }
+
+  .copyline{ display:flex; align-items:center; gap:8px; background:var(--surface-2); border:1px solid var(--line); border-radius:7px; padding:8px 10px; margin-top:8px; }
+  .copyline .txt{ flex:1; font-family:var(--font-mono); font-size:12px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .copyline button{ flex:none; }
+
+  .cardface{ border-radius:12px; padding:16px 18px; background:linear-gradient(135deg,var(--ink) 0%, #33473f 100%); color:#F4F2EA; display:flex; flex-direction:column; gap:22px; margin-bottom:16px; box-shadow:var(--shadow-md); }
+  .cardface .row1{ display:flex; justify-content:space-between; align-items:flex-start; font-size:11px; letter-spacing:.06em; text-transform:uppercase; opacity:.75; }
+  .cardface .pan{ font-family:var(--font-mono); font-size:18px; letter-spacing:.14em; }
+  .cardface .row3{ display:flex; justify-content:space-between; font-size:11px; }
+  .cardface .row3 b{ display:block; font-family:var(--font-mono); font-size:13px; letter-spacing:.08em; margin-top:2px; }
+  .cardface .masked{ filter:blur(0px); }
+
+  .empty-state{ text-align:center; padding:40px 20px; color:var(--ink-mut); }
+  .empty-state svg{ width:30px; height:30px; margin-bottom:10px; opacity:.5; }
+
+  .divider{ height:1px; background:var(--line); margin:18px 0; border:none; }
+
+  .action-grid{ display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:14px; }
+
+  /* ---------- webhooks ---------- */
+  .wh-item{ border:1px solid var(--line); border-radius:9px; margin-bottom:10px; overflow:hidden; }
+  .wh-item summary{ list-style:none; display:flex; align-items:center; gap:10px; padding:11px 14px; cursor:pointer; }
+  .wh-item summary::-webkit-details-marker{ display:none; }
+  .wh-item summary .chev{ margin-left:auto; transition:transform .15s; color:var(--ink-faint); }
+  .wh-item[open] summary .chev{ transform:rotate(90deg); }
+  .wh-item .ev-name{ font-family:var(--font-mono); font-size:12.5px; font-weight:700; }
+  .wh-item .ts{ font-size:11.5px; color:var(--ink-mut); }
+  .verify-ok{ display:inline-flex; align-items:center; gap:4px; font-size:11px; color:var(--success); font-weight:600; }
+  .wh-body{ padding:0 14px 14px; }
+  pre.json{ background:var(--surface-2); border:1px solid var(--line); border-radius:7px; padding:12px; font-family:var(--font-mono); font-size:11.5px; overflow-x:auto; margin:0; line-height:1.6; }
+  .catalog-table td, .catalog-table th{ font-size:12.5px; }
+
+  /* ---------- toasts ---------- */
+  #toast-stack{ position:fixed; bottom:20px; right:20px; display:flex; flex-direction:column; gap:8px; z-index:60; }
+  .toast{ background:var(--ink); color:var(--bg); padding:10px 16px; border-radius:8px; font-size:13px; box-shadow:var(--shadow-md); display:flex; align-items:center; gap:8px; animation:toast-in .18s ease; }
+  @keyframes toast-in{ from{ opacity:0; transform:translateY(6px);} to{ opacity:1; transform:translateY(0);} }
+
+  /* ---------- confirm modal ---------- */
+  #modal-backdrop{ position:fixed; inset:0; background:rgba(10,10,8,0.4); display:none; align-items:center; justify-content:center; z-index:50; }
+  #modal-backdrop.open{ display:flex; }
+  .modal{ background:var(--surface); border-radius:12px; width:380px; max-width:90vw; padding:22px; box-shadow:var(--shadow-lg); }
+  .modal h3{ font-size:16px; margin-bottom:8px; }
+  .modal p{ font-size:13px; color:var(--ink-mut); margin:0 0 16px; }
+  .modal .actions{ display:flex; gap:8px; justify-content:flex-end; }
+
+  @media (prefers-reduced-motion: reduce){
+    #order-drawer, #drawer-backdrop, .toast{ transition:none; animation:none; }
+  }
+
+  @media (max-width: 720px){
+    .sidebar{ display:none; }
+    .content{ padding:20px; }
+    .grid-cols-3, .grid-cols-2{ grid-template-columns:1fr; }
+  }
+</style>
+
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark">P</div>
+      <div class="brand-text"><b>Prepaidy</b><span>Reseller Console</span></div>
+    </div>
+    <nav class="navlist" id="navlist"></nav>
+    <div class="sidebar-foot">
+      <span class="env-pill"><span class="env-dot"></span> client_api/v1</span>
+      <span>reseller: acme_retail</span>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <div>
+        <h1 id="pageTitle">Обзор</h1>
+        <div class="topbar-sub" id="pageSub">Кошелёк, последние заказы и статус интеграции</div>
+      </div>
+      <div class="topbar-right">
+        <div class="wallet-pill">
+          <span class="dot">$</span>
+          <div><b class="mono" id="walletTotal">$0.00</b><span>баланс кошелька</span></div>
+        </div>
+      </div>
+    </header>
+
+    <div class="content">
+      <section class="view" id="view-overview"></section>
+      <section class="view" id="view-orders" hidden></section>
+      <section class="view" id="view-new-order" hidden></section>
+      <section class="view" id="view-wallet" hidden></section>
+      <section class="view" id="view-products" hidden></section>
+      <section class="view" id="view-webhooks" hidden></section>
+    </div>
+  </div>
+</div>
+
+<div id="drawer-backdrop"></div>
+<aside id="order-drawer"></aside>
+<div id="modal-backdrop"><div class="modal" id="modal-content"></div></div>
+<div id="toast-stack"></div>
+
+<script>
+(function(){
+"use strict";
+
+/* ============================= ICONS ============================= */
+const ICON = {
+  grid:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></svg>',
+  list:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>',
+  plus:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>',
+  wallet:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h13a1 1 0 0 1 1 1v3"/><path d="M3 7v11a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-6a1 1 0 0 0-1-1h-5a2 2 0 0 0 0 4h6"/></svg>',
+  tag:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41 11 3.83A2 2 0 0 0 9.59 3.24L4 3a1 1 0 0 0-1 1l.24 5.59a2 2 0 0 0 .59 1.41l9.59 9.59a2 2 0 0 0 2.83 0l4.34-4.34a2 2 0 0 0 0-2.83Z"/><circle cx="7.5" cy="7.5" r="1"/></svg>',
+  bolt:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>',
+  copy:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>',
+  external:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>',
+  x:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>',
+  check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>',
+  alert:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>',
+  lock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>',
+  unlock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 9.5-2.2"/></svg>',
+  ban:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="5.5" y1="5.5" x2="18.5" y2="18.5"/></svg>',
+  search:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>',
+  download:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>',
+  eye:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8Z"/><circle cx="12" cy="12" r="3"/></svg>',
+  frame:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="9" x2="22" y2="9"/><circle cx="6" cy="7" r=".6" fill="currentColor" stroke="none"/></svg>',
+  clock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>'
+};
+
+/* ============================= MOCK DATA ============================= */
+const NOW = new Date("2026-07-23T15:00:00Z");
+
+const PRODUCTS = [
+  { code:"visa_global", name:"Prepaidy Visa", brand:"VISA", type:"VIRTUAL", denomination_type:"RANGE", min_amount:"5.00", max_amount:"2500.00", currency:"USD", delivery:"Ссылка активации (redemption_url)" },
+  { code:"mastercard_global", name:"Prepaidy Mastercard", brand:"MASTERCARD", type:"VIRTUAL", denomination_type:"RANGE", min_amount:"5.00", max_amount:"2500.00", currency:"USD", delivery:"Ссылка активации (redemption_url)" },
+  { code:"sb_cards", name:"Prepaidy SB Cards", brand:"SB", type:"VIRTUAL", denomination_type:"RANGE", min_amount:"5.00", max_amount:"9000.00", currency:"USD", delivery:"Реквизиты карты через одноразовый card-frame URL" },
+  { code:"sb_link", name:"Prepaidy SB Link", brand:"SB", type:"VIRTUAL", denomination_type:"RANGE", min_amount:"5.00", max_amount:"9000.00", currency:"USD", delivery:"Активационная ссылка (redemption_url)" }
+];
+
+const POOLS = [
+  { partner_id:"3f1a9c22-7b40-4e51-9c8e-2a6c8f0a1d44", partner_code:"prepaidy_cards", partner_name:"Prepaidy Cards", balance:"12450.00" },
+  { partner_id:"9b2e5a11-4c30-4a51-8e1c-1a6c8f0a1d55", partner_code:"global_networks", partner_name:"Global Networks Ltd", balance:"8320.50" }
+];
+
+const PRODUCT_LABEL = { visa_global:"Prepaidy Visa", mastercard_global:"Prepaidy Mastercard", sb_cards:"Prepaidy SB Cards", sb_link:"Prepaidy SB Link" };
+const PRODUCT_BRAND = { visa_global:"visa", mastercard_global:"mc", sb_cards:"sb", sb_link:"sb" };
+
+let ORDERS = [
+  { order_id:"550e8400-e29b-41d4-a716-446655440000", reference_id:"ORD-2026-0041", product_code:"visa_global", status:"COMPLETED", denomination:"50.00", reseller_price:"51.00", redemption_url:"https://redeem.prepaidy.example/r/a1b2c3", created_at:"2026-07-21T10:15:30Z" },
+  { order_id:"661f9511-f30c-52e5-b827-557766551111", reference_id:"ORD-2026-0042", product_code:"mastercard_global", status:"PENDING", denomination:"120.00", reseller_price:"122.40", redemption_url:null, created_at:"2026-07-23T09:02:11Z" },
+  { order_id:"772a0622-041d-63f6-c938-668877662222", reference_id:"ORD-2026-0039", product_code:"visa_global", status:"CANCELLED", denomination:"25.00", reseller_price:"25.50", redemption_url:null, created_at:"2026-07-19T14:40:00Z" },
+  { order_id:"7c9e6679-7425-40de-944b-e07fc1f90ae7", reference_id:"SBC-2026-0007", product_code:"sb_cards", status:"READY", denomination:"100.00", reseller_price:"102.00", redemption_url:null, created_at:"2026-07-20T10:18:00Z",
+    card:{ status:"ACTIVE", nominal_usd:"100.00", balance_usd:"87.50", spent_usd:"12.50", currency:"USD", issued_at:"2026-07-20T10:25:00Z", delivered_at:"2026-07-20T10:26:40Z", expires_at:"2028-07-31T23:59:59Z",
+      transactions:[
+        { transaction_id:"tx_9a3f12de", type:"authorization", billing_amount:"11.49", billing_currency:"EUR", merchant_amount:"12.50", merchant_currency:"USD", merchant_name:"Amazon EU", mcc:"5945", decline_reason:null, occurred_at:"2026-07-22T14:32:10Z" },
+        { transaction_id:"tx_2b71ffa0", type:"settlement", billing_amount:"11.49", billing_currency:"EUR", merchant_amount:"12.50", merchant_currency:"USD", merchant_name:"Amazon EU", mcc:"5945", decline_reason:null, occurred_at:"2026-07-22T14:32:40Z" },
+        { transaction_id:"tx_5c04a9e1", type:"decline", billing_amount:null, billing_currency:"EUR", merchant_amount:"200.00", merchant_currency:"USD", merchant_name:"Best Buy", mcc:"5732", decline_reason:"insufficient_funds", occurred_at:"2026-07-23T08:10:02Z" }
+      ],
+      history:[
+        { event:"card_issued", occurred_at:"2026-07-20T10:25:00Z" },
+        { event:"card_delivered", occurred_at:"2026-07-20T10:26:40Z" }
+      ]
+    }
+  },
+  { order_id:"883b1733-152e-74a7-d049-779988773333", reference_id:"SBC-2026-0011", product_code:"sb_cards", status:"READY", denomination:"250.00", reseller_price:"255.00", redemption_url:null, created_at:"2026-07-17T11:00:00Z",
+    card:{ status:"BLOCKED", nominal_usd:"250.00", balance_usd:"250.00", spent_usd:"0.00", currency:"USD", issued_at:"2026-07-17T11:07:00Z", delivered_at:"2026-07-17T11:09:12Z", expires_at:"2028-07-31T23:59:59Z",
+      transactions:[],
+      history:[
+        { event:"card_issued", occurred_at:"2026-07-17T11:07:00Z" },
+        { event:"card_blocked", occurred_at:"2026-07-18T09:00:00Z" }
+      ]
+    }
+  },
+  { order_id:"994c2844-263f-85b8-e15a-88aa99884444", reference_id:"SBC-2026-0013", product_code:"sb_cards", status:"PENDING", denomination:"75.00", reseller_price:"76.50", redemption_url:null, created_at:"2026-07-23T13:45:00Z" },
+  { order_id:"aa5d3955-374a-96c9-f26b-99bb00995555", reference_id:"SBC-2026-0002", product_code:"sb_cards", status:"FAILED", denomination:"40.00", reseller_price:"40.80", redemption_url:null, created_at:"2026-07-15T08:20:00Z" },
+  { order_id:"bb6e4a66-4859-a7da-037c-aacc11a06666", reference_id:"LNK-2026-0018", product_code:"sb_link", status:"REDEEMED", denomination:"60.00", reseller_price:"61.20", redemption_url:"https://redeem.prepaidy.example/r/d4e5f6", created_at:"2026-07-14T09:30:00Z" },
+  { order_id:"cc7f5b77-596a-b8eb-148d-bbdd22b17777", reference_id:"LNK-2026-0022", product_code:"sb_link", status:"PENDING", denomination:"90.00", reseller_price:"91.80", redemption_url:"https://redeem.prepaidy.example/r/g7h8i9", created_at:"2026-07-22T17:12:00Z" },
+  { order_id:"dd806c88-6a7b-c9fc-259e-ccee33c28888", reference_id:"LNK-2026-0009", product_code:"sb_link", status:"EXPIRED", denomination:"30.00", reseller_price:"30.60", redemption_url:null, created_at:"2026-07-05T12:00:00Z" },
+  { order_id:"ee917d99-7b8c-d0ad-360f-ddff44d39999", reference_id:"ORD-2026-0044", product_code:"mastercard_global", status:"COMPLETED", denomination:"200.00", reseller_price:"204.00", redemption_url:"https://redeem.prepaidy.example/r/j1k2l3", created_at:"2026-07-23T07:55:00Z" },
+  { order_id:"ff028ea0-8c9d-e1be-471a-eeff55e4aaaa", reference_id:"ORD-2026-0045", product_code:"visa_global", status:"PENDING", denomination:"15.00", reseller_price:"15.30", redemption_url:"https://redeem.prepaidy.example/r/m4n5o6", created_at:"2026-07-23T14:20:00Z" }
+];
+
+let TRANSACTIONS = [
+  { id:431, amount:"-15.30", balance_before:"20802.30", balance_after:"20787.00", invoice_number:null, comment:null, order_reference_id:"ORD-2026-0045", product_name:"Prepaidy Visa", created_at:"2026-07-23T14:20:00Z", order_status:"PENDING", order_denomination:"15.00" },
+  { id:430, amount:"-91.80", balance_before:"20894.10", balance_after:"20802.30", invoice_number:null, comment:null, order_reference_id:"LNK-2026-0022", product_name:"Prepaidy SB Link", created_at:"2026-07-22T17:12:00Z", order_status:"PENDING", order_denomination:"90.00" },
+  { id:429, amount:"-204.00", balance_before:"21098.10", balance_after:"20894.10", invoice_number:null, comment:null, order_reference_id:"ORD-2026-0044", product_name:"Prepaidy Mastercard", created_at:"2026-07-23T07:55:00Z", order_status:"COMPLETED", order_denomination:"200.00" },
+  { id:428, amount:"-76.50", balance_before:"21174.60", balance_after:"21098.10", invoice_number:null, comment:null, order_reference_id:"SBC-2026-0013", product_name:"Prepaidy SB Cards", created_at:"2026-07-23T13:45:00Z", order_status:"PENDING", order_denomination:"75.00" },
+  { id:427, amount:"2000.00", balance_before:"19174.60", balance_after:"21174.60", invoice_number:"INV-8821", comment:"Пополнение по инвойсу", order_reference_id:null, product_name:null, created_at:"2026-07-21T09:00:00Z", order_status:null, order_denomination:null },
+  { id:426, amount:"-51.00", balance_before:"19225.60", balance_after:"19174.60", invoice_number:null, comment:null, order_reference_id:"ORD-2026-0041", product_name:"Prepaidy Visa", created_at:"2026-07-21T10:15:30Z", order_status:"COMPLETED", order_denomination:"50.00" },
+  { id:425, amount:"40.80", balance_before:"19184.80", balance_after:"19225.60", invoice_number:null, comment:"Возврат за FAILED заказ", order_reference_id:"SBC-2026-0002", product_name:"Prepaidy SB Cards", created_at:"2026-07-15T09:05:00Z", order_status:"FAILED", order_denomination:"40.00" },
+  { id:424, amount:"-40.80", balance_before:"19225.60", balance_after:"19184.80", invoice_number:null, comment:null, order_reference_id:"SBC-2026-0002", product_name:"Prepaidy SB Cards", created_at:"2026-07-15T08:20:00Z", order_status:"FAILED", order_denomination:"40.00" },
+  { id:423, amount:"-61.20", balance_before:"19286.80", balance_after:"19225.60", invoice_number:null, comment:null, order_reference_id:"LNK-2026-0018", product_name:"Prepaidy SB Link", created_at:"2026-07-14T09:30:00Z", order_status:"REDEEMED", order_denomination:"60.00" },
+  { id:422, amount:"-30.60", balance_before:"19317.40", balance_after:"19286.80", invoice_number:null, comment:null, order_reference_id:"LNK-2026-0009", product_name:"Prepaidy SB Link", created_at:"2026-07-05T12:00:00Z", order_status:"EXPIRED", order_denomination:"30.00" }
+];
+
+const WEBHOOK_EVENTS = [
+  { id:"9f1c1cde-3a51-4c8f-9be2-2f6c8f0a1d44", event:"transaction.declined", order_id:"7c9e6679-7425-40de-944b-e07fc1f90ae7", reference_id:"SBC-2026-0007", product:"Prepaidy SB Cards", status:"READY", occurred_at:"2026-07-23T08:10:02Z", data:{ amount:"200.00", currency:"USD", type:"decline", order_id:"7c9e6679-7425-40de-944b-e07fc1f90ae7" } },
+  { id:"8e0b0bcd-2940-3b7e-8ad1-1e5b7e091933", event:"card.blocked", order_id:"883b1733-152e-74a7-d049-779988773333", reference_id:"SBC-2026-0011", product:"Prepaidy SB Cards", status:"READY", occurred_at:"2026-07-18T09:00:00Z", data:{ order_id:"883b1733-152e-74a7-d049-779988773333" } },
+  { id:"7d0a1abd-1938-2a7f-79c0-0d4a6d081822", event:"transaction.authorized", order_id:"7c9e6679-7425-40de-944b-e07fc1f90ae7", reference_id:"SBC-2026-0007", product:"Prepaidy SB Cards", status:"READY", occurred_at:"2026-07-22T14:32:10Z", data:{ amount:"12.50", currency:"USD", type:"authorization", order_id:"7c9e6679-7425-40de-944b-e07fc1f90ae7" } },
+  { id:"6c092a9c-0827-1963-58bf-9f3a5f070711", event:"card.ready", order_id:"7c9e6679-7425-40de-944b-e07fc1f90ae7", reference_id:"SBC-2026-0007", product:"Prepaidy SB Cards", status:"READY", occurred_at:"2026-07-20T10:26:40Z", data:{ card_frame_endpoint:"/client_api/v1/orders/7c9e6679-7425-40de-944b-e07fc1f90ae7/card-frame" } },
+  { id:"5b08196b-9716-0852-4780-8e2934f6ffee", event:"card.issued", order_id:"7c9e6679-7425-40de-944b-e07fc1f90ae7", reference_id:"SBC-2026-0007", product:"Prepaidy SB Cards", status:"PENDING", occurred_at:"2026-07-20T10:25:00Z", data:{ order_id:"7c9e6679-7425-40de-944b-e07fc1f90ae7" } },
+  { id:"4a07085a-8605-9741-3679-7d1823e5eecc", event:"order.created", order_id:"994c2844-263f-85b8-e15a-88aa99884444", reference_id:"SBC-2026-0013", product:"Prepaidy SB Cards", status:"PENDING", occurred_at:"2026-07-23T13:45:00Z", data:{ order_id:"994c2844-263f-85b8-e15a-88aa99884444" } }
+];
+
+const EVENT_CATALOG = [
+  { event:"order.created", when:"Заказ зарегистрирован", data:"{ order_id }" },
+  { event:"order.completed", when:"Заказ исполнен", data:"{ order_id }" },
+  { event:"card.issued", when:"Карта выпущена", data:"{ order_id }" },
+  { event:"card.ready", when:"Карта готова, реквизиты доступны", data:"{ card_frame_endpoint }" },
+  { event:"card.cancelled", when:"Карта закрыта/терминирована", data:"{ order_id }" },
+  { event:"card.blocked", when:"Карта заблокирована", data:"{ order_id }" },
+  { event:"card.unblocked", when:"Карта разблокирована", data:"{ order_id }" },
+  { event:"transaction.authorized", when:"Транзакция авторизована", data:"{ amount, currency, type, order_id }" },
+  { event:"transaction.settled", when:"Транзакция проведена", data:"как authorized" },
+  { event:"transaction.declined", when:"Транзакция отклонена", data:"как authorized" },
+  { event:"otp.requested", when:"Запрошен одноразовый код 3DS", data:"{ code, expires_at, order_id }" }
+];
+
+const ORDER_STATUS_TERMINAL = {
+  visa_global:["COMPLETED","CANCELLED"], mastercard_global:["COMPLETED","CANCELLED"],
+  sb_cards:["READY","CANCELLED","FAILED"], sb_link:["REDEEMED","EXPIRED","FAILED"]
+};
+
+/* ============================= HELPERS ============================= */
+function fmtMoney(v){ if(v===null||v===undefined) return "—"; const n=Number(v); return (n<0?"-":"") + "$" + Math.abs(n).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2}); }
+function fmtDate(iso){ if(!iso) return "—"; const d=new Date(iso); return d.toLocaleDateString("ru-RU",{day:"2-digit",month:"short"}) + " · " + d.toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit"}); }
+function esc(s){ return String(s).replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+function uuid(){ return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g,c=>{const r=Math.random()*16|0,v=c==="x"?r:(r&0x3|0x8);return v.toString(16);}); }
+
+function statusPill(status){
+  const good = ["COMPLETED","READY","REDEEMED","ACTIVE"];
+  const pend = ["PENDING","BLOCKED"];
+  const bad = ["FAILED"];
+  let cls = "pill-neutral";
+  if(good.includes(status)) cls="pill-success";
+  else if(pend.includes(status)) cls="pill-warning";
+  else if(bad.includes(status)) cls="pill-critical";
+  return `<span class="pill ${cls}">${status}</span>`;
+}
+function brandChip(product_code){
+  const b = PRODUCT_BRAND[product_code];
+  const label = b==="visa"?"VISA":b==="mc"?"MASTERCARD":"SB";
+  return `<span class="brand-chip ${b}">${label}</span>`;
+}
+function toast(msg, icon){
+  const stack = document.getElementById("toast-stack");
+  const el = document.createElement("div");
+  el.className = "toast";
+  el.innerHTML = `${icon || ICON.check}${esc(msg)}`;
+  stack.appendChild(el);
+  setTimeout(()=>{ el.style.opacity="0"; el.style.transition="opacity .2s"; setTimeout(()=>el.remove(),200); }, 2400);
+}
+function copyText(text, label){
+  if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(text).catch(()=>{}); }
+  toast((label||"Скопировано") , ICON.copy);
+}
+window.__copy = copyText;
+
+function walletTotal(){ return POOLS.reduce((s,p)=>s+Number(p.balance),0); }
+function renderWalletPill(){ document.getElementById("walletTotal").textContent = fmtMoney(walletTotal()); }
+
+/* ============================= NAV / ROUTER ============================= */
+const NAV = [
+  { id:"overview", label:"Обзор", icon:"grid" },
+  { id:"orders", label:"Заказы", icon:"list" },
+  { id:"new-order", label:"Новый заказ", icon:"plus" },
+  { id:"wallet", label:"Кошелёк", icon:"wallet" },
+  { id:"products", label:"Продукты", icon:"tag" },
+  { id:"webhooks", label:"Вебхуки", icon:"bolt" }
+];
+const TITLES = {
+  overview:["Обзор","Кошелёк, последние заказы и статус интеграции"],
+  orders:["Заказы","Единая лента по всем продуктам — Visa, Mastercard, SB Cards, SB Link"],
+  "new-order":["Новый заказ","Один эндпоинт для всех продуктов — POST /client_api/v1/orders"],
+  wallet:["Кошелёк","Баланс по пулам поставщиков и движения средств"],
+  products:["Продукты","Активный каталог — GET /client_api/v1/products"],
+  webhooks:["Вебхуки","Real-time уведомления о событиях SB Card · HMAC-SHA256"]
+};
+
+function buildNav(){
+  const nav = document.getElementById("navlist");
+  nav.innerHTML = NAV.map(n=>`<div class="navlink" data-view="${n.id}" tabindex="0">${ICON[n.icon]}<span>${n.label}</span></div>`).join("");
+  nav.querySelectorAll(".navlink").forEach(el=>{
+    el.addEventListener("click", ()=>showView(el.dataset.view));
+    el.addEventListener("keydown", e=>{ if(e.key==="Enter") showView(el.dataset.view); });
+  });
+}
+
+function showView(id){
+  document.querySelectorAll(".view").forEach(v=>v.hidden = (v.id !== "view-"+id));
+  document.querySelectorAll(".navlink").forEach(n=>n.classList.toggle("active", n.dataset.view===id));
+  document.getElementById("pageTitle").textContent = TITLES[id][0];
+  document.getElementById("pageSub").textContent = TITLES[id][1];
+  if(id==="overview") renderOverview();
+  if(id==="orders") renderOrders();
+  if(id==="new-order") renderNewOrder();
+  if(id==="wallet") renderWallet();
+  if(id==="products") renderProducts();
+  if(id==="webhooks") renderWebhooks();
+  closeDrawer();
+}
+
+/* ============================= OVERVIEW ============================= */
+function renderOverview(){
+  const el = document.getElementById("view-overview");
+  const pending = ORDERS.filter(o=>["PENDING"].includes(o.status)).length;
+  const today = ORDERS.filter(o=> o.created_at.slice(0,10)==="2026-07-23").length;
+  const volume30 = ORDERS.reduce((s,o)=>s+Number(o.reseller_price),0);
+
+  el.innerHTML = `
+    <div class="grid grid-cols-3" style="margin-bottom:22px;">
+      <div class="panel pad-lg kpi"><span class="label">Заказов сегодня</span><span class="value num">${today}</span><span class="delta">из ${ORDERS.length} за всё время</span></div>
+      <div class="panel pad-lg kpi"><span class="label">Ожидают исполнения</span><span class="value num">${pending}</span><span class="delta">PENDING по всем продуктам</span></div>
+      <div class="panel pad-lg kpi"><span class="label">Объём заказов</span><span class="value num">${fmtMoney(volume30)}</span><span class="delta">сумма reseller_price</span></div>
+    </div>
+
+    <div class="section-head"><h2>Баланс по пулам поставщиков</h2><span class="hint">GET /client_api/v1/balance</span></div>
+    <div class="grid grid-cols-2" style="margin-bottom:26px;">
+      ${POOLS.map(p=>`
+        <div class="panel pad-md pool-card">
+          <div><div class="name">${esc(p.partner_name)}</div><div class="code">${esc(p.partner_code)}</div></div>
+          <div class="bal mono">${fmtMoney(p.balance)}</div>
+        </div>`).join("")}
+    </div>
+
+    <div class="section-head"><h2>Последние заказы</h2><a class="hint" style="cursor:pointer;color:var(--accent);font-weight:600;" onclick="window.__nav('orders')">Все заказы →</a></div>
+    ${ordersTable(ORDERS.slice().sort((a,b)=>new Date(b.created_at)-new Date(a.created_at)).slice(0,6))}
+  `;
+  renderWalletPill();
+}
+window.__nav = showView;
+
+/* ============================= ORDERS TABLE (shared) ============================= */
+function ordersTable(list){
+  if(list.length===0){
+    return `<div class="panel empty-state">${ICON.search}<div>Заказы не найдены</div></div>`;
+  }
+  return `<div class="table-wrap"><table>
+    <thead><tr><th>Продукт</th><th>Reference</th><th>Статус</th><th class="num">Номинал</th><th class="num">Списано</th><th>Создан</th></tr></thead>
+    <tbody>
+      ${list.map(o=>`
+        <tr class="clickable" onclick="window.__openOrder('${o.order_id}')">
+          <td>${brandChip(o.product_code)} ${PRODUCT_LABEL[o.product_code]}</td>
+          <td class="ref">${esc(o.reference_id)}</td>
+          <td>${statusPill(o.status)}</td>
+          <td class="num mono">${fmtMoney(o.denomination)}</td>
+          <td class="num mono">${fmtMoney(o.reseller_price)}</td>
+          <td>${fmtDate(o.created_at)}</td>
+        </tr>`).join("")}
+    </tbody>
+  </table></div>`;
+}
+
+/* ============================= ORDERS VIEW ============================= */
+let orderFilters = { product:"", status:"", ref:"" };
+
+function renderOrders(){
+  const el = document.getElementById("view-orders");
+  el.innerHTML = `
+    <div class="filters">
+      <div class="field"><label>Продукт</label>
+        <select id="f-product">
+          <option value="">Все продукты</option>
+          ${PRODUCTS.map(p=>`<option value="${p.code}">${p.name}</option>`).join("")}
+        </select>
+      </div>
+      <div class="field"><label>Статус</label>
+        <select id="f-status"><option value="">Любой</option></select>
+      </div>
+      <div class="field"><label>Поиск</label>
+        <div class="search-input">${ICON.search}<input id="f-ref" type="text" placeholder="reference_id…"/></div>
+      </div>
+      <div class="field" style="justify-content:flex-end;"><label>&nbsp;</label><button class="btn btn-ghost btn-sm" id="f-reset">Сбросить</button></div>
+    </div>
+    <div id="orders-table-slot"></div>
+  `;
+  const statusSel = document.getElementById("f-status");
+  function refreshStatusOptions(){
+    const p = document.getElementById("f-product").value;
+    const statuses = p ? (ORDER_STATUS_TERMINAL[p]||[]).concat(["PENDING"]) : ["PENDING","COMPLETED","CANCELLED","READY","FAILED","REDEEMED","EXPIRED"];
+    const uniq = [...new Set(statuses)];
+    statusSel.innerHTML = `<option value="">Любой</option>` + uniq.map(s=>`<option value="${s}">${s}</option>`).join("");
+  }
+  refreshStatusOptions();
+
+  function apply(){
+    orderFilters.product = document.getElementById("f-product").value;
+    orderFilters.status = document.getElementById("f-status").value;
+    orderFilters.ref = document.getElementById("f-ref").value.trim().toLowerCase();
+    refreshStatusOptions();
+    document.getElementById("f-status").value = orderFilters.status;
+    renderOrdersTable();
+  }
+  document.getElementById("f-product").addEventListener("change", apply);
+  document.getElementById("f-status").addEventListener("change", apply);
+  document.getElementById("f-ref").addEventListener("input", apply);
+  document.getElementById("f-reset").addEventListener("click", ()=>{
+    orderFilters = {product:"",status:"",ref:""};
+    document.getElementById("f-product").value=""; refreshStatusOptions();
+    document.getElementById("f-ref").value="";
+    renderOrdersTable();
+  });
+  renderOrdersTable();
+}
+function renderOrdersTable(){
+  let list = ORDERS.slice().sort((a,b)=>new Date(b.created_at)-new Date(a.created_at));
+  if(orderFilters.product) list = list.filter(o=>o.product_code===orderFilters.product);
+  if(orderFilters.status) list = list.filter(o=>o.status===orderFilters.status);
+  if(orderFilters.ref) list = list.filter(o=>o.reference_id.toLowerCase().includes(orderFilters.ref));
+  document.getElementById("orders-table-slot").innerHTML = ordersTable(list) + `<div class="hint" style="margin-top:10px;">${list.length} из ${ORDERS.length} заказов</div>`;
+}
+
+/* ============================= NEW ORDER ============================= */
+let selectedProduct = null;
+function renderNewOrder(){
+  const el = document.getElementById("view-new-order");
+  selectedProduct = selectedProduct || PRODUCTS[0].code;
+  el.innerHTML = `
+    <div class="grid" style="grid-template-columns:1fr 380px; gap:24px; align-items:start;">
+      <div class="panel pad-lg">
+        <div class="form-row"><label>Продукт</label>
+          <div class="grid grid-cols-2" id="product-cards"></div>
+        </div>
+
+        <div class="form-row">
+          <label>Номинал (USD) <span class="req-star">*</span></label>
+          <div class="amount-wrap"><span>$</span><input id="f-amount" type="text" inputmode="decimal" placeholder="50.00"/></div>
+          <div class="helper" id="amount-helper"></div>
+        </div>
+
+        <div class="form-row">
+          <label id="ref-label">reference_id</label>
+          <input id="f-refid" type="text" placeholder="ORD-2026-0046" maxlength="256"/>
+          <div class="helper" id="ref-helper">Ваш идентификатор заказа и ключ идемпотентности.</div>
+        </div>
+
+        <div class="form-row" id="email-row">
+          <label>Email получателя <span class="hint" style="font-weight:400;">(опционально)</span></label>
+          <input id="f-email" type="email" placeholder="user@example.com"/>
+          <div class="helper">Только для Visa/Mastercard. Если поставщик отклонит — заказ повторится без email.</div>
+        </div>
+
+        <button class="btn btn-primary btn-block" id="submit-order" style="margin-top:6px;">Создать заказ</button>
+        <div id="result-slot"></div>
+      </div>
+
+      <div class="panel pad-lg">
+        <h2 style="font-size:14.5px;margin-bottom:12px;">Как это работает</h2>
+        <div class="kv"><span class="k">Эндпоинт</span><span class="v">POST /orders</span></div>
+        <div class="kv"><span class="k">Списание</span><span class="v">сразу при создании</span></div>
+        <div class="kv"><span class="k">Идемпотентность</span><span class="v">по reference_id</span></div>
+        <hr class="divider"/>
+        <p style="font-size:12.5px;color:var(--ink-mut);line-height:1.6;margin:0;">
+          Повторный запрос с тем же <span class="mono">reference_id</span> не создаёт второй заказ и не списывает деньги
+          повторно — вернётся существующий заказ. Для SB Cards и SB Link поле обязательно.
+        </p>
+      </div>
+    </div>
+  `;
+
+  const cardsEl = document.getElementById("product-cards");
+  function paintCards(){
+    cardsEl.innerHTML = PRODUCTS.map(p=>`
+      <div class="prodcard ${p.code===selectedProduct?'selected':''}" data-code="${p.code}" tabindex="0">
+        <div class="top">${brandChip(p.code)}${p.code===selectedProduct?ICON.check:""}</div>
+        <div style="font-weight:600;font-size:13px;">${p.name}</div>
+        <div class="range">$${Number(p.min_amount).toFixed(2)} – $${Number(p.max_amount).toFixed(2)}</div>
+        <div class="delivery">${p.delivery}</div>
+      </div>`).join("");
+    cardsEl.querySelectorAll(".prodcard").forEach(c=>{
+      c.addEventListener("click", ()=>{ selectedProduct = c.dataset.code; paintCards(); syncFormForProduct(); });
+    });
+  }
+  paintCards();
+
+  function syncFormForProduct(){
+    const p = PRODUCTS.find(x=>x.code===selectedProduct);
+    document.getElementById("amount-helper").textContent = `От $${Number(p.min_amount).toFixed(2)} до $${Number(p.max_amount).toFixed(2)}`;
+    const needsRef = (p.code==="sb_cards" || p.code==="sb_link");
+    document.getElementById("ref-label").innerHTML = `reference_id ${needsRef?'<span class="req-star">*</span>':'<span class="hint" style="font-weight:400;">(рекомендуется)</span>'}`;
+    document.getElementById("email-row").style.display = (p.code==="visa_global"||p.code==="mastercard_global") ? "flex" : "none";
+    document.getElementById("email-row").style.flexDirection = "column";
+  }
+  syncFormForProduct();
+
+  document.getElementById("submit-order").addEventListener("click", submitOrder);
+}
+
+function submitOrder(){
+  const p = PRODUCTS.find(x=>x.code===selectedProduct);
+  const amountRaw = document.getElementById("f-amount").value.trim();
+  const refid = document.getElementById("f-refid").value.trim();
+  const amountHelper = document.getElementById("amount-helper");
+  const refHelper = document.getElementById("ref-helper");
+  const amount = Number(amountRaw);
+  let ok = true;
+
+  if(!amountRaw || isNaN(amount) || amount<=0 || amount<Number(p.min_amount) || amount>Number(p.max_amount)){
+    amountHelper.textContent = `Ошибка 400: сумма должна быть от $${Number(p.min_amount).toFixed(2)} до $${Number(p.max_amount).toFixed(2)}`;
+    amountHelper.classList.add("error");
+    ok = false;
+  } else {
+    amountHelper.textContent = `От $${Number(p.min_amount).toFixed(2)} до $${Number(p.max_amount).toFixed(2)}`;
+    amountHelper.classList.remove("error");
+  }
+
+  const needsRef = (p.code==="sb_cards" || p.code==="sb_link");
+  if(needsRef && !refid){
+    refHelper.textContent = `Ошибка 422: reference_id is required for this product`;
+    refHelper.classList.add("error");
+    ok = false;
+  } else if(refid && ORDERS.some(o=>o.reference_id===refid)){
+    refHelper.textContent = `Заказ с таким reference_id уже существует — вернём его же (идемпотентность), а не создадим новый.`;
+    refHelper.classList.remove("error");
+  } else {
+    refHelper.textContent = "Ваш идентификатор заказа и ключ идемпотентности.";
+    refHelper.classList.remove("error");
+  }
+  if(!ok) return;
+
+  const existing = refid ? ORDERS.find(o=>o.reference_id===refid) : null;
+  const btn = document.getElementById("submit-order");
+  btn.disabled = true; btn.textContent = "Отправка…";
+
+  setTimeout(()=>{
+    btn.disabled = false; btn.textContent = "Создать заказ";
+    let order = existing;
+    if(!order){
+      const markup = 1.02;
+      const isCard = p.code==="sb_cards";
+      order = {
+        order_id: uuid(),
+        reference_id: refid || ("AUTO-"+Math.floor(Math.random()*90000+10000)),
+        product_code: p.code,
+        status: "PENDING",
+        denomination: amount.toFixed(2),
+        reseller_price: (amount*markup).toFixed(2),
+        redemption_url: isCard ? null : `https://redeem.prepaidy.example/r/${Math.random().toString(36).slice(2,8)}`,
+        created_at: new Date().toISOString().replace(/\.\d+Z$/,"Z")
+      };
+      ORDERS.unshift(order);
+      TRANSACTIONS.unshift({ id: TRANSACTIONS[0].id+1, amount:"-"+order.reseller_price, balance_before: walletTotal().toFixed(2), balance_after:(walletTotal()-amount*markup).toFixed(2), invoice_number:null, comment:null, order_reference_id:order.reference_id, product_name:p.name, created_at:order.created_at, order_status:order.status, order_denomination:order.denomination });
+      POOLS[p.code==="visa_global"||p.code==="mastercard_global"?1:0].balance = (Number(POOLS[p.code==="visa_global"||p.code==="mastercard_global"?1:0].balance) - amount*markup).toFixed(2);
+      renderWalletPill();
+    }
+
+    document.getElementById("result-slot").innerHTML = `
+      <div class="result-panel">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;color:var(--success);font-weight:700;font-size:13px;">${ICON.check} ${existing? "Заказ уже существовал — возвращён тот же" : "201 · Заказ создан"}</div>
+        <div class="result-row"><span class="k">order_id</span><span class="v">${order.order_id}</span></div>
+        <div class="result-row"><span class="k">reference_id</span><span class="v">${esc(order.reference_id)}</span></div>
+        <div class="result-row"><span class="k">status</span><span class="v">${order.status}</span></div>
+        <div class="result-row"><span class="k">reseller_price</span><span class="v">${fmtMoney(order.reseller_price)}</span></div>
+        ${order.redemption_url? `<div class="result-row"><span class="k">redemption_url</span><span class="v">${order.redemption_url}</span></div>` : `<div class="result-row"><span class="k">card-frame</span><span class="v">появится по готовности карты</span></div>`}
+        <button class="btn btn-primary btn-block" style="margin-top:12px;" onclick="window.__openOrder('${order.order_id}'); window.__nav('orders');">Открыть заказ →</button>
+      </div>
+    `;
+  }, 650);
+}
+
+/* ============================= WALLET ============================= */
+let txFilters = { type:"", start:"", end:"" };
+function renderWallet(){
+  const el = document.getElementById("view-wallet");
+  el.innerHTML = `
+    <div class="section-head"><h2>Пулы поставщиков</h2><span class="hint">GET /client_api/v1/balance</span></div>
+    <div class="grid grid-cols-2" style="margin-bottom:26px;">
+      ${POOLS.map(p=>`
+        <div class="panel pad-md pool-card">
+          <div><div class="name">${esc(p.partner_name)}</div><div class="code">${esc(p.partner_code)}</div></div>
+          <div class="bal mono">${fmtMoney(p.balance)}</div>
+        </div>`).join("")}
+    </div>
+
+    <div class="section-head"><h2>Транзакции кошелька</h2>
+      <button class="btn btn-sm" id="export-csv">${ICON.download} Экспорт CSV</button>
+    </div>
+    <div class="filters">
+      <div class="field"><label>Тип</label>
+        <select id="tx-type"><option value="">Все</option><option value="top_up">top_up</option><option value="deduction">deduction</option></select>
+      </div>
+      <div class="field"><label>С даты</label><input id="tx-start" type="date"/></div>
+      <div class="field"><label>По дату</label><input id="tx-end" type="date"/></div>
+    </div>
+    <div id="tx-table-slot"></div>
+  `;
+  document.getElementById("tx-type").addEventListener("change", applyTx);
+  document.getElementById("tx-start").addEventListener("change", applyTx);
+  document.getElementById("tx-end").addEventListener("change", applyTx);
+  document.getElementById("export-csv").addEventListener("click", exportCsv);
+  function applyTx(){
+    txFilters.type = document.getElementById("tx-type").value;
+    txFilters.start = document.getElementById("tx-start").value;
+    txFilters.end = document.getElementById("tx-end").value;
+    renderTxTable();
+  }
+  renderTxTable();
+}
+function filteredTx(){
+  let list = TRANSACTIONS.slice();
+  if(txFilters.type) list = list.filter(t=> txFilters.type==="top_up" ? Number(t.amount)>0 : Number(t.amount)<0);
+  if(txFilters.start) list = list.filter(t=> t.created_at.slice(0,10) >= txFilters.start);
+  if(txFilters.end) list = list.filter(t=> t.created_at.slice(0,10) <= txFilters.end);
+  return list;
+}
+function renderTxTable(){
+  const list = filteredTx();
+  const rows = list.map(t=>`
+    <tr>
+      <td class="mono">${t.id}</td>
+      <td>${Number(t.amount)>0? '<span class="pill pill-success">top_up</span>' : '<span class="pill pill-neutral">deduction</span>'}</td>
+      <td class="num mono" style="color:${Number(t.amount)>0?'var(--success)':'var(--ink)'}">${fmtMoney(t.amount)}</td>
+      <td class="num mono">${fmtMoney(t.balance_after)}</td>
+      <td>${t.order_reference_id? `<span class="ref">${esc(t.order_reference_id)}</span>` : (t.comment||"—")}</td>
+      <td>${t.product_name||"—"}</td>
+      <td>${fmtDate(t.created_at)}</td>
+    </tr>`).join("");
+  document.getElementById("tx-table-slot").innerHTML = `
+    <div class="table-wrap"><table>
+      <thead><tr><th>ID</th><th>Тип</th><th class="num">Сумма</th><th class="num">Баланс после</th><th>Referenc / комментарий</th><th>Продукт</th><th>Дата</th></tr></thead>
+      <tbody>${rows || `<tr><td colspan="7"><div class="empty-state">Нет транзакций по фильтру</div></td></tr>`}</tbody>
+    </table></div>
+    <div class="hint" style="margin-top:10px;">${list.length} из ${TRANSACTIONS.length} движений</div>
+  `;
+}
+function exportCsv(){
+  const list = filteredTx();
+  const cols = ["id","date","type","amount","balance_before","balance_after","invoice_number","comment"];
+  const lines = [cols.join(",")];
+  list.forEach(t=>{
+    const type = Number(t.amount)>0 ? "top_up" : "deduction";
+    const row = [t.id, t.created_at, type, t.amount, t.balance_before, t.balance_after, t.invoice_number||"", (t.comment||"").replace(/,/g,";")];
+    lines.push(row.join(","));
+  });
+  const blob = new Blob([lines.join("\n")], {type:"text/csv"});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url; a.download = "wallet_transactions.csv";
+  document.body.appendChild(a); a.click(); a.remove();
+  URL.revokeObjectURL(url);
+  toast("wallet_transactions.csv скачан", ICON.download);
+}
+
+/* ============================= PRODUCTS ============================= */
+function renderProducts(){
+  const el = document.getElementById("view-products");
+  el.innerHTML = `<div class="grid grid-cols-2">
+    ${PRODUCTS.map(p=>`
+      <div class="panel pad-lg">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px;">
+          ${brandChip(p.code)}
+          <span class="pill pill-neutral">${p.denomination_type}</span>
+        </div>
+        <h3 style="font-size:17px;margin-bottom:4px;">${p.name}</h3>
+        <div class="ref" style="margin-bottom:14px;">${p.code}</div>
+        <div class="kv"><span class="k">Диапазон</span><span class="v">$${Number(p.min_amount).toFixed(2)} – $${Number(p.max_amount).toFixed(2)}</span></div>
+        <div class="kv"><span class="k">Тип</span><span class="v">${p.type}</span></div>
+        <div class="kv"><span class="k">Валюта</span><span class="v">${p.currency}</span></div>
+        <hr class="divider"/>
+        <div style="font-size:12.5px;color:var(--ink-mut);">${p.delivery}</div>
+      </div>`).join("")}
+  </div>
+  <div class="panel pad-md" style="margin-top:18px;font-size:12.5px;color:var(--ink-mut);">
+    Диапазоны номиналов всегда читайте из <span class="mono">GET /client_api/v1/products</span> — не храните их захардкоженными на своей стороне.
+  </div>`;
+}
+
+/* ============================= WEBHOOKS ============================= */
+function renderWebhooks(){
+  const el = document.getElementById("view-webhooks");
+  el.innerHTML = `
+    <div class="grid" style="grid-template-columns:1.3fr 1fr; gap:24px; align-items:start;">
+      <div>
+        <div class="section-head"><h2>Последние доставки</h2><span class="hint">X-Prepaidy-Signature проверена (HMAC-SHA256)</span></div>
+        ${WEBHOOK_EVENTS.map(w=>`
+          <details class="wh-item">
+            <summary>
+              <span class="ev-name">${w.event}</span>
+              <span class="ts">${fmtDate(w.occurred_at)}</span>
+              <span class="verify-ok">${ICON.check} verified</span>
+              <span class="chev">${ICON.external}</span>
+            </summary>
+            <div class="wh-body">
+              <pre class="json">${esc(JSON.stringify(w,null,2))}</pre>
+            </div>
+          </details>
+        `).join("")}
+      </div>
+      <div class="panel pad-lg">
+        <h2 style="font-size:14.5px;margin-bottom:12px;">Каталог событий</h2>
+        <div class="table-wrap catalog-table">
+          <table>
+            <thead><tr><th>Событие</th><th>Когда</th></tr></thead>
+            <tbody>${EVENT_CATALOG.map(e=>`<tr><td class="mono">${e.event}</td><td>${e.when}</td></tr>`).join("")}</tbody>
+          </table>
+        </div>
+        <hr class="divider"/>
+        <div class="kv"><span class="k">Заголовок события</span><span class="v">X-Prepaidy-Event</span></div>
+        <div class="kv"><span class="k">Подпись</span><span class="v">X-Prepaidy-Signature</span></div>
+        <div class="kv"><span class="k">Таймстамп</span><span class="v">X-Prepaidy-Timestamp</span></div>
+        <div class="kv"><span class="k">Ретраи</span><span class="v">до 8 попыток, ~24ч</span></div>
+      </div>
+    </div>
+  `;
+}
+
+/* ============================= ORDER DRAWER ============================= */
+let currentDrawerTab = "order";
+window.__openOrder = function(orderId){
+  const o = ORDERS.find(x=>x.order_id===orderId);
+  if(!o) return;
+  currentDrawerTab = "order";
+  paintDrawer(o);
+  document.getElementById("drawer-backdrop").classList.add("open");
+  document.getElementById("order-drawer").classList.add("open");
+};
+function closeDrawer(){
+  document.getElementById("drawer-backdrop").classList.remove("open");
+  document.getElementById("order-drawer").classList.remove("open");
+}
+document.getElementById("drawer-backdrop").addEventListener("click", closeDrawer);
+
+function paintDrawer(o){
+  const drawer = document.getElementById("order-drawer");
+  const isCard = o.product_code === "sb_cards";
+  drawer.innerHTML = `
+    <div class="drawer-head">
+      <div>
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">${brandChip(o.product_code)}${statusPill(o.status)}</div>
+        <h3 style="font-size:16px;">${PRODUCT_LABEL[o.product_code]}</h3>
+        <div class="ref">${esc(o.reference_id)}</div>
+      </div>
+      <button class="btn btn-ghost btn-icon" onclick="window.__closeDrawer()">${ICON.x}</button>
+    </div>
+    ${isCard? `<div class="drawer-tabs" id="drawer-tabs">
+      <div class="drawer-tab" data-tab="order">Заказ</div>
+      <div class="drawer-tab" data-tab="card">Карта</div>
+      <div class="drawer-tab" data-tab="tx">Транзакции</div>
+      <div class="drawer-tab" data-tab="history">История</div>
+    </div>` : ``}
+    <div class="drawer-body" id="drawer-body"></div>
+  `;
+  window.__closeDrawer = closeDrawer;
+  if(isCard){
+    drawer.querySelectorAll(".drawer-tab").forEach(t=>{
+      t.addEventListener("click", ()=>{ currentDrawerTab=t.dataset.tab; paintDrawerTabs(o); paintDrawerBody(o); });
+    });
+  }
+  paintDrawerTabs(o);
+  paintDrawerBody(o);
+}
+window.__gotoCardTab = function(orderId){
+  const o = ORDERS.find(x=>x.order_id===orderId);
+  if(!o) return;
+  currentDrawerTab = "card";
+  paintDrawerTabs(o);
+  paintDrawerBody(o);
+};
+function paintDrawerTabs(o){
+  document.querySelectorAll(".drawer-tab").forEach(t=>t.classList.toggle("active", t.dataset.tab===currentDrawerTab));
+}
+function paintDrawerBody(o){
+  const body = document.getElementById("drawer-body");
+  if(o.product_code !== "sb_cards" || currentDrawerTab==="order"){
+    body.innerHTML = orderTabHtml(o);
+    return;
+  }
+  if(currentDrawerTab==="card") body.innerHTML = cardTabHtml(o);
+  if(currentDrawerTab==="tx") body.innerHTML = cardTxTabHtml(o);
+  if(currentDrawerTab==="history") body.innerHTML = cardHistoryTabHtml(o);
+  bindDrawerActions(o);
+}
+function orderTabHtml(o){
+  let redemptionBlock = "";
+  if(o.product_code !== "sb_cards"){
+    if(o.redemption_url){
+      redemptionBlock = `
+        <div class="form-row" style="margin-top:16px;">
+          <label>redemption_url</label>
+          <div class="copyline">
+            <span class="txt">${o.redemption_url}</span>
+            <button class="btn btn-sm btn-icon" onclick="window.__copy('${o.redemption_url}')">${ICON.copy}</button>
+            <a class="btn btn-sm btn-icon" href="${o.redemption_url}" target="_blank" rel="noopener">${ICON.external}</a>
+          </div>
+        </div>`;
+    } else {
+      redemptionBlock = `<div class="helper" style="margin-top:14px;">redemption_url ещё не готов — Visa/Mastercard обновляются фоновой синхронизацией примерно раз в 5 минут.</div>`;
+    }
+  } else {
+    redemptionBlock = `
+      <div style="margin-top:16px;">
+        ${o.status==="READY"
+          ? `<button class="btn btn-primary btn-block" onclick="window.__gotoCardTab('${o.order_id}')">${ICON.frame} Показать card-frame</button>`
+          : `<div class="helper">409 · карта ещё не готова — дождитесь статуса READY или события card.ready</div>`}
+      </div>`;
+  }
+  return `
+    <div class="kv"><span class="k">order_id</span><span class="v">${o.order_id}</span></div>
+    <div class="kv"><span class="k">reference_id</span><span class="v">${esc(o.reference_id)}</span></div>
+    <div class="kv"><span class="k">status</span><span class="v">${o.status}</span></div>
+    <div class="kv"><span class="k">denomination</span><span class="v">${fmtMoney(o.denomination)}</span></div>
+    <div class="kv"><span class="k">reseller_price</span><span class="v">${fmtMoney(o.reseller_price)}</span></div>
+    <div class="kv"><span class="k">created_at</span><span class="v">${fmtDate(o.created_at)}</span></div>
+    ${redemptionBlock}
+  `;
+}
+function cardTabHtml(o){
+  const c = o.card;
+  if(!c) return `<div class="helper">Карта ещё не выпущена.</div>`;
+  return `
+    <div class="cardface">
+      <div class="row1"><span>Prepaidy SB Card</span><span>${c.currency}</span></div>
+      <div class="pan">•••• •••• •••• ${o.order_id.slice(-4).toUpperCase()}</div>
+      <div class="row3">
+        <div>Номинал<b>${fmtMoney(c.nominal_usd)}</b></div>
+        <div>Баланс<b>${fmtMoney(c.balance_usd)}</b></div>
+        <div>Потрачено<b>${fmtMoney(c.spent_usd)}</b></div>
+      </div>
+    </div>
+    <div class="kv"><span class="k">Статус карты</span><span class="v">${statusPill(c.status)}</span></div>
+    <div class="kv"><span class="k">Выпущена</span><span class="v">${fmtDate(c.issued_at)}</span></div>
+    <div class="kv"><span class="k">Доставлена</span><span class="v">${fmtDate(c.delivered_at)}</span></div>
+    <div class="kv"><span class="k">Истекает</span><span class="v">${fmtDate(c.expires_at)}</span></div>
+
+    <div class="action-grid">
+      <button class="btn btn-sm" data-act="block" ${c.status!=="ACTIVE"?"disabled":""}>${ICON.lock} Заблокировать</button>
+      <button class="btn btn-sm" data-act="unblock" ${c.status!=="BLOCKED"?"disabled":""}>${ICON.unlock} Разблокировать</button>
+      <button class="btn btn-sm btn-danger" data-act="terminate" style="grid-column:1/3;" ${c.status==="TERMINATED"?"disabled":""}>${ICON.ban} Терминировать (необратимо)</button>
+    </div>
+  `;
+}
+function cardTxTabHtml(o){
+  const c = o.card;
+  if(!c || c.transactions.length===0) return `<div class="empty-state">${ICON.clock}<div>Транзакций по карте пока нет</div></div>`;
+  return `<div class="table-wrap"><table style="min-width:auto;">
+    <thead><tr><th>Тип</th><th class="num">EUR</th><th class="num">Мерчант</th><th>Когда</th></tr></thead>
+    <tbody>
+      ${c.transactions.map(t=>`
+        <tr>
+          <td>${t.type==="decline"?'<span class="pill pill-critical">decline</span>':t.type==="authorization"?'<span class="pill pill-warning">auth</span>':'<span class="pill pill-success">settled</span>'}</td>
+          <td class="num mono">${fmtMoney(t.billing_amount)}</td>
+          <td class="num mono">${t.merchant_amount?fmtMoney(t.merchant_amount)+' '+t.merchant_currency:'—'}<div class="hint">${t.merchant_name||''}</div></td>
+          <td>${fmtDate(t.occurred_at)}</td>
+        </tr>`).join("")}
+    </tbody>
+  </table></div>`;
+}
+function cardHistoryTabHtml(o){
+  const c = o.card;
+  if(!c || c.history.length===0) return `<div class="empty-state">${ICON.clock}<div>Событий пока нет</div></div>`;
+  return c.history.map(h=>`
+    <div class="kv"><span class="k mono">${h.event}</span><span class="v">${fmtDate(h.occurred_at)}</span></div>
+  `).join("");
+}
+
+function bindDrawerActions(o){
+  const drawer = document.getElementById("order-drawer");
+  drawer.querySelectorAll("[data-act]").forEach(btn=>{
+    btn.addEventListener("click", ()=>confirmCardAction(o, btn.dataset.act));
+  });
+}
+
+function confirmCardAction(o, action){
+  const cfg = {
+    block:{ title:"Заблокировать карту?", text:"Транзакции по карте будут отклоняться до разблокировки. Действие обратимо.", cls:"btn-primary", label:"Заблокировать" },
+    unblock:{ title:"Разблокировать карту?", text:"Карта вернётся в статус ACTIVE, транзакции снова разрешены.", cls:"btn-primary", label:"Разблокировать" },
+    terminate:{ title:"Терминировать карту?", text:"Необратимо. Карта закрывается навсегда, заказ переходит в CANCELLED. Средства не возвращаются.", cls:"btn-danger", label:"Терминировать" }
+  }[action];
+  const backdrop = document.getElementById("modal-backdrop");
+  const content = document.getElementById("modal-content");
+  content.innerHTML = `
+    <h3>${cfg.title}</h3>
+    <p>${cfg.text}</p>
+    <div class="actions">
+      <button class="btn" id="modal-cancel">Отмена</button>
+      <button class="btn ${cfg.cls}" id="modal-confirm">${cfg.label}</button>
+    </div>
+  `;
+  backdrop.classList.add("open");
+  backdrop.onclick = (e)=>{ if(e.target===backdrop) backdrop.classList.remove("open"); };
+  document.getElementById("modal-cancel").onclick = ()=>backdrop.classList.remove("open");
+  document.getElementById("modal-confirm").onclick = ()=>{
+    backdrop.classList.remove("open");
+    applyCardAction(o, action);
+  };
+}
+function applyCardAction(o, action){
+  const c = o.card;
+  if(action==="block"){ c.status="BLOCKED"; c.history.push({event:"card_blocked", occurred_at:new Date().toISOString()}); toast("Карта заблокирована", ICON.lock); }
+  if(action==="unblock"){ c.status="ACTIVE"; c.history.push({event:"card_unblocked", occurred_at:new Date().toISOString()}); toast("Карта разблокирована", ICON.unlock); }
+  if(action==="terminate"){ c.status="TERMINATED"; o.status="CANCELLED"; c.history.push({event:"card_terminated", occurred_at:new Date().toISOString()}); toast("Карта терминирована", ICON.ban); }
+  paintDrawer(o);
+  if(!document.getElementById("view-orders").hidden) renderOrdersTable();
+}
+
+/* ============================= INIT ============================= */
+buildNav();
+showView("overview");
+
+})();
+</script>
